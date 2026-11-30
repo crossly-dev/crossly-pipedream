@@ -72,7 +72,7 @@ export default {
   key: "crossly-${slug}",
   name: "${name} (Instant)",
   description: ${JSON.stringify(`Emit new event when Crossly sends \`${event}\`: ${meta.description} [See the documentation](https://crossly.net/docs/api-webhooks#event-catalog)`)},
-  version: "0.0.1",
+  version: "0.0.2",
   type: "source",
   dedupe: "unique",
   methods: {

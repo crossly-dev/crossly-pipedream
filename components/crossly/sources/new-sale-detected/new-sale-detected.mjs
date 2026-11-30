@@ -7,7 +7,7 @@ export default {
   key: "crossly-new-sale-detected",
   name: "New Sale Detected (Instant)",
   description: "Emit new event when Crossly sends `sale.detected`: A new sale was detected on any platform. [See the documentation](https://crossly.net/docs/api-webhooks#event-catalog)",
-  version: "0.0.1",
+  version: "0.0.2",
   type: "source",
   dedupe: "unique",
   methods: {

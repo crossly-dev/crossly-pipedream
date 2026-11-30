@@ -7,7 +7,7 @@ export default {
   key: "crossly-order-delivered",
   name: "Order Delivered (Instant)",
   description: "Emit new event when Crossly sends `order.delivered`: The carrier reports the package delivered. [See the documentation](https://crossly.net/docs/api-webhooks#event-catalog)",
-  version: "0.0.1",
+  version: "0.0.2",
   type: "source",
   dedupe: "unique",
   methods: {

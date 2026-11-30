@@ -7,7 +7,7 @@ export default {
   key: "crossly-new-offer-received",
   name: "New Offer Received (Instant)",
   description: "Emit new event when Crossly sends `offer.received`: A buyer made an offer. [See the documentation](https://crossly.net/docs/api-webhooks#event-catalog)",
-  version: "0.0.1",
+  version: "0.0.2",
   type: "source",
   dedupe: "unique",
   methods: {

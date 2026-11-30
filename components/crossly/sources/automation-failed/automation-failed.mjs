@@ -7,7 +7,7 @@ export default {
   key: "crossly-automation-failed",
   name: "Automation Failed (Instant)",
   description: "Emit new event when Crossly sends `automation.failed`: An automation run failed. [See the documentation](https://crossly.net/docs/api-webhooks#event-catalog)",
-  version: "0.0.1",
+  version: "0.0.2",
   type: "source",
   dedupe: "unique",
   methods: {

@@ -7,7 +7,7 @@ export default {
   key: "crossly-offer-countered",
   name: "Offer Countered (Instant)",
   description: "Emit new event when Crossly sends `offer.countered`: An offer was countered. [See the documentation](https://crossly.net/docs/api-webhooks#event-catalog)",
-  version: "0.0.1",
+  version: "0.0.2",
   type: "source",
   dedupe: "unique",
   methods: {

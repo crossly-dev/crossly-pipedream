@@ -7,7 +7,7 @@ export default {
   key: "crossly-create-inventory-item",
   name: "Create Inventory Item",
   description: "Create an inventory item (counts towards the plan's monthly new items). [See the documentation](https://crossly.net/docs/api-inventory#create)",
-  version: "0.0.1",
+  version: "0.0.2",
   type: "action",
   props: {
     crossly,

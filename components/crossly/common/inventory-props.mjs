@@ -3,6 +3,8 @@ import {
 } from "./utils.mjs";
 
 // Inventory fields from https://crossly.net/docs/api-inventory#resource-shape
+// No description or price: an inventory item has neither (migration 0196 dropped
+// both columns). Set them on the listing (Create/Update Listing).
 export const CONDITIONS = [
   "new_with_tags",
   "new_without_tags",
@@ -12,17 +14,6 @@ export const CONDITIONS = [
 ];
 
 export const inventoryFieldProps = {
-  defaultDescription: {
-    type: "string",
-    label: "Description",
-    optional: true,
-  },
-  defaultPrice: {
-    type: "string",
-    label: "Price",
-    description: "Default price in dollars, e.g. `84.00`.",
-    optional: true,
-  },
   originalPrice: {
     type: "string",
     label: "Original Price (MSRP)",
@@ -81,8 +72,6 @@ export const inventoryFieldProps = {
 export function inventoryBody(self) {
   return compact({
     defaultTitle: self.defaultTitle,
-    defaultDescription: self.defaultDescription,
-    defaultPrice: toNumber(self.defaultPrice, "Price"),
     originalPrice: toNumber(self.originalPrice, "Original Price"),
     brand: self.brand,
     size: self.size,

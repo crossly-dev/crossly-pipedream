@@ -7,7 +7,7 @@ export default {
   key: "crossly-offer-declined",
   name: "Offer Declined (Instant)",
   description: "Emit new event when Crossly sends `offer.declined`: An offer was declined. [See the documentation](https://crossly.net/docs/api-webhooks#event-catalog)",
-  version: "0.0.1",
+  version: "0.0.2",
   type: "source",
   dedupe: "unique",
   methods: {

@@ -7,7 +7,7 @@ export default {
   key: "crossly-order-address-available",
   name: "Order Buyer Address Available (Instant)",
   description: "Emit new event when Crossly sends `order.address_available`: The buyer's shipping address arrived after the order was created: name, address and phone, ready to ship. [See the documentation](https://crossly.net/docs/api-webhooks#event-catalog)",
-  version: "0.0.1",
+  version: "0.0.2",
   type: "source",
   dedupe: "unique",
   methods: {

@@ -7,7 +7,7 @@ export default {
   key: "crossly-return-requested",
   name: "Return Requested (Instant)",
   description: "Emit new event when Crossly sends `return.requested`: A Crossly-marketplace buyer asked to return an order: the reason, their note and photos. [See the documentation](https://crossly.net/docs/api-webhooks#event-catalog)",
-  version: "0.0.1",
+  version: "0.0.2",
   type: "source",
   dedupe: "unique",
   methods: {

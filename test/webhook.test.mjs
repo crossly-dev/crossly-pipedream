@@ -33,6 +33,19 @@ test("rejects tampered body, wrong secret, stale timestamp, malformed header", (
   assert.equal(verifySignature(body, sign(body, now), undefined, now), false);
 });
 
+test("accepts any v1 during a secret rotation, refuses malformed v1 values", () => {
+  const body = JSON.stringify({
+    id: "e2",
+  });
+  const current = sign(body, now).split(",v1=")[1];
+  const previous = sign(body, now, "old_secret").split(",v1=")[1];
+  assert.equal(verifySignature(body, `t=${now},v1=${previous},v1=${current}`, SECRET, now), true);
+  assert.equal(verifySignature(body, `t=${now},v1=${current},v1=${previous}`, SECRET, now), true);
+  assert.equal(verifySignature(body, `t=${now},v1=${previous}`, SECRET, now), false);
+  assert.equal(verifySignature(body, `t=${now},v1=${current}zz`, SECRET, now), false);
+  assert.equal(verifySignature(body, `t=${now}x,v1=${current}`, SECRET, now), false);
+});
+
 function harness(component) {
   const db = new Map();
   const emitted = [];
@@ -99,6 +112,29 @@ test("activate registers a REST hook for the event; deactivate deletes it", asyn
     },
   ]);
   assert.equal(h.db.get("webhookId"), null);
+});
+
+test("deactivate ignores a 404 (webhook already deleted) but rethrows other errors", async () => {
+  const h = harness(newSale);
+  h.db.set("webhookId", "wh_gone");
+  h.ctx.crossly.deleteWebhook = async () => {
+    const e = new Error("not found");
+    e.response = {
+      status: 404,
+    };
+    throw e;
+  };
+  await newSale.hooks.deactivate.call(h.ctx);
+  assert.equal(h.db.get("webhookId"), null);
+  h.db.set("webhookId", "wh_2");
+  h.ctx.crossly.deleteWebhook = async () => {
+    const e = new Error("boom");
+    e.response = {
+      status: 500,
+    };
+    throw e;
+  };
+  await assert.rejects(newSale.hooks.deactivate.call(h.ctx), /boom/);
 });
 
 test("run emits verified events with the envelope id for dedupe, ignores others", async () => {

@@ -7,7 +7,7 @@ export default {
   key: "crossly-order-refunded",
   name: "Order Refunded (Instant)",
   description: "Emit new event when Crossly sends `order.refunded`: An order was refunded, in full or in part: the amount, the running total and whether anything is left. [See the documentation](https://crossly.net/docs/api-webhooks#event-catalog)",
-  version: "0.0.1",
+  version: "0.0.2",
   type: "source",
   dedupe: "unique",
   methods: {

@@ -7,7 +7,7 @@ export default {
   key: "crossly-update-inventory-item",
   name: "Update Inventory Item",
   description: "Partially update an inventory item. This does not push to live listings: use **Update Listing** for that, or **Set Stock** for quantities. [See the documentation](https://crossly.net/docs/api-inventory#update)",
-  version: "0.0.1",
+  version: "0.0.2",
   type: "action",
   props: {
     crossly,

@@ -7,7 +7,7 @@ export default {
   key: "crossly-offer-accepted",
   name: "Offer Accepted (Instant)",
   description: "Emit new event when Crossly sends `offer.accepted`: An offer was accepted, by you or an auto-respond rule. [See the documentation](https://crossly.net/docs/api-webhooks#event-catalog)",
-  version: "0.0.1",
+  version: "0.0.2",
   type: "source",
   dedupe: "unique",
   methods: {

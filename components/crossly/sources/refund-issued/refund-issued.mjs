@@ -7,7 +7,7 @@ export default {
   key: "crossly-refund-issued",
   name: "Refund Issued (Instant)",
   description: "Emit new event when Crossly sends `refund.issued`: A refund was issued on a platform. [See the documentation](https://crossly.net/docs/api-webhooks#event-catalog)",
-  version: "0.0.1",
+  version: "0.0.2",
   type: "source",
   dedupe: "unique",
   methods: {
