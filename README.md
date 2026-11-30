@@ -155,6 +155,8 @@ This is a one-time step a person has to do:
 
 ## Links
 
+- [Create a free Crossly account](https://crossly.net/register)
+- [All Crossly developer tools](https://github.com/crossly-dev)
 - API reference: <https://crossly.net/docs> · OpenAPI: <https://crossly.net/openapi/seller.json>
 - Webhooks and the event catalog: <https://crossly.net/docs/api-webhooks>
 - TypeScript SDK: [`@crossly/sdk`](https://github.com/crossly-dev/crossly-sdk)
