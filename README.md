@@ -20,7 +20,7 @@
 
 ### Authentication
 
-Crossly uses a **Personal Access Token** (`crossly_pat_…`) sent as `Authorization: Bearer <token>`. To create one, go to **Settings → API & webhooks** in Crossly. Give it the scopes your workflows need:
+Crossly uses a **Personal Access Token** (`crossly_pat_…`) sent as `Authorization: Bearer <token>`. To create one, go to **Settings → API & developers → Personal Access Tokens** in Crossly. Give it the scopes your workflows need:
 
 | Scope | Needed for |
 | --- | --- |
