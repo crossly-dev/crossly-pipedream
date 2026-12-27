@@ -1,18 +1,24 @@
-# Crossly for Pipedream
+<p align="center">
+  <a href="https://crossly.net"><img src="https://crossly.net/logo.png" alt="Crossly" height="64"></a>
+</p>
+<h1 align="center">Crossly for Pipedream</h1>
+<p align="center">Pipedream components for Crossly: instant sources for sales, orders, offers and stock, and actions for listings, inventory and orders.</p>
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/official-integration.svg" alt="Official Crossly integration" height="28"></a><br>
+  <a href="https://github.com/crossly-dev/crossly-pipedream/actions/workflows/ci.yml"><img src="https://github.com/crossly-dev/crossly-pipedream/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/crossly-dev/crossly-pipedream/releases"><img src="https://img.shields.io/github/v/release/crossly-dev/crossly-pipedream" alt="Release"></a>
+  <a href="https://github.com/crossly-dev/crossly-pipedream/blob/main/LICENSE"><img src="https://img.shields.io/github/license/crossly-dev/crossly-pipedream" alt="License"></a>
+</p>
+<p align="center">
+  <a href="https://crossly.net/docs">Docs</a> ·
+  <a href="https://crossly.net/docs/api-webhooks">Guide</a> ·
+  <a href="https://crossly.net/register">Free account</a> ·
+  <a href="https://github.com/crossly-dev">All Crossly repos</a>
+</p>
 
-[![CI](https://github.com/crossly-dev/crossly-pipedream/actions/workflows/ci.yml/badge.svg)](https://github.com/crossly-dev/crossly-pipedream/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/crossly-dev/crossly-pipedream)](https://github.com/crossly-dev/crossly-pipedream/releases)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+## Quick start
 
-These are [Pipedream](https://pipedream.com) components for [Crossly](https://crossly.net), the multi-marketplace crossposting platform for resellers: list once, sell on eBay, Poshmark, Mercari, Depop and more. A Pipedream workflow can start the moment a sale lands, an offer comes in or stock runs out, and any workflow can crosspost, reprice, restock and ship.
-
-- **21 instant sources.** When you deploy a source, it registers a Crossly webhook (`POST /v1/webhooks`). When you remove the source, it deletes the webhook (REST hooks). Before anything is emitted, the source checks each delivery's `Crossly-Signature`: HMAC-SHA256 over `t.rawBody`, with a 5-minute tolerance. It dedupes on the event `id`.
-- **18 actions** for listings, inventory, orders, sales and offers. They page through results with `page`/`limit`. On a `429` they wait for the time given in `Retry-After`, then retry.
-- **Registry layout.** The components use the [Pipedream registry](https://github.com/PipedreamHQ/pipedream/tree/master/components) layout (`components/crossly/…`), so they can be submitted there as they are.
-
-Every endpoint, field and event name comes from the public spec [`https://crossly.net/openapi/seller.json`](https://crossly.net/openapi/seller.json) and the [webhook event catalog](https://crossly.net/docs/api-webhooks#event-catalog).
-
-## Authentication
+### Authentication
 
 Crossly uses a **Personal Access Token** (`crossly_pat_…`) sent as `Authorization: Bearer <token>`. To create one, go to **Settings → API & webhooks** in Crossly. Give it the scopes your workflows need:
 
@@ -26,7 +32,7 @@ Crossly uses a **Personal Access Token** (`crossly_pat_…`) sent as `Authorizat
 
 The components read the token from `this.$auth.api_key`. That is the auth field the `crossly` app will have once it is in the registry (see [Submitting to the Pipedream registry](#submitting-to-the-pipedream-registry)).
 
-## Use it now (before it is in the registry)
+### Use it now (before it is in the registry)
 
 The Crossly app is not in Pipedream's public registry yet. Until it is, publish the components to **your own workspace** with the [Pipedream CLI](https://pipedream.com/docs/cli/install):
 
@@ -49,11 +55,21 @@ Every [release](https://github.com/crossly-dev/crossly-pipedream/releases) also 
 gh attestation verify crossly-pipedream-v0.1.0.zip -R crossly-dev/crossly-pipedream
 ```
 
+## Overview
+
+These are [Pipedream](https://pipedream.com) components for [Crossly](https://crossly.net), the multi-marketplace crossposting platform for resellers: list once, sell on eBay, Poshmark, Mercari, Depop and more. A Pipedream workflow can start the moment a sale lands, an offer comes in or stock runs out, and any workflow can crosspost, reprice, restock and ship.
+
+- **21 instant sources.** When you deploy a source, it registers a Crossly webhook (`POST /v1/webhooks`). When you remove the source, it deletes the webhook (REST hooks). Before anything is emitted, the source checks each delivery's `Crossly-Signature`: HMAC-SHA256 over `t.rawBody`, with a 5-minute tolerance. It dedupes on the event `id`.
+- **18 actions** for listings, inventory, orders, sales and offers. They page through results with `page`/`limit`. On a `429` they wait for the time given in `Retry-After`, then retry.
+- **Registry layout.** The components use the [Pipedream registry](https://github.com/PipedreamHQ/pipedream/tree/master/components) layout (`components/crossly/…`), so they can be submitted there as they are.
+
+Every endpoint, field and event name comes from the public spec [`https://crossly.net/openapi/seller.json`](https://crossly.net/openapi/seller.json) and the [webhook event catalog](https://crossly.net/docs/api-webhooks#event-catalog).
+
 ## Actions
 
 | Action | Key | Method | Path | operationId | Scope |
 | --- | --- | --- | --- | --- | --- |
-| Get Account | `crossly-get-account` | GET | `/v1/me` | `getMe` | — |
+| Get Account | `crossly-get-account` | GET | `/v1/me` | `getMe` | - |
 | List Listings | `crossly-list-listings` | GET | `/v1/listings` | `listListings` | `listings:read` |
 | Get Listing | `crossly-get-listing` | GET | `/v1/listings/{id}` | `getListing` | `listings:read` |
 | Create Listing (Crosspost) | `crossly-create-listing` | POST | `/v1/listings` | `createListing` | `listings:write` |
@@ -69,8 +85,8 @@ gh attestation verify crossly-pipedream-v0.1.0.zip -R crossly-dev/crossly-pipedr
 | Update Order | `crossly-update-order` | PATCH | `/v1/orders/{id}` | `updateOrder` | `orders:write` |
 | Add Tracking | `crossly-add-tracking` | POST | `/v1/orders/{id}/tracking` | `createOrderTracking` | `orders:write` |
 | List Sales | `crossly-list-sales` | GET | `/v1/sales` | `listSales` | `sales:read` |
-| List Offers | `crossly-list-offers` | GET | `/v1/offers` | `getOffer` | — |
-| Respond to Offer | `crossly-respond-to-offer` | POST | `/v1/offers/{id}/respond` | `createOfferRespond` | — |
+| List Offers | `crossly-list-offers` | GET | `/v1/offers` | `getOffer` | - |
+| Respond to Offer | `crossly-respond-to-offer` | POST | `/v1/offers/{id}/respond` | `createOfferRespond` | - |
 
 Notes on the actions:
 
@@ -164,4 +180,14 @@ This is a one-time step a person has to do:
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/crossly-dev/crossly-pipedream/blob/main/LICENSE)
+
+---
+
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/crossly.svg" alt="Crossly"></a>
+</p>
+<p align="center">
+  <b>Crossly</b>: list once, sell everywhere.<br>
+  <a href="https://crossly.net">Website</a> · <a href="https://crossly.net/docs">API docs</a> · <a href="https://github.com/crossly-dev/crossly-sdk">SDK</a> · <a href="https://github.com/crossly-dev/crossly-cli">CLI</a> · <a href="https://github.com/crossly-dev/crossly-mcp">MCP</a> · <a href="https://github.com/crossly-dev">All repos</a>
+</p>
